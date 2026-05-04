@@ -1,0 +1,14 @@
+# Compiled files
+*.class
+
+# Build folders
+bin/
+out/
+target/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
