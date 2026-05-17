@@ -19,7 +19,7 @@ public class RepairOrderDTOTest {
         String email = "s@gmail.com";
         String description = "Bike broken";
         Bike bike = new Bike(bikeBrand, bikeModel, bikeSerialNo);
-        Customer customer = new Customer(phoneNumber, name, email, bike);
+        Customer customer = new Customer(phoneNumber, name, email, bike, false, 0);
         RepairOrder repairOrder = new RepairOrder(description, customer);
         RepairOrderDTO instance = new RepairOrderDTO(repairOrder);
         String expResult = "ID: " + repairOrder.getRepairOrderId() + ", \n" +
@@ -34,8 +34,8 @@ public class RepairOrderDTOTest {
                             "Customer description: " + description + ", \n" + 
                             "Diagnostic report: " + "Not available" + ", \n" +
                             "Diagnostic date: " + "Not available" + ", \n" +
-                            "Total cost: " + repairOrder.getTotalCost() + ", \n" + 
-                            "Estimated completion date: " + "Not available" + "\n";
+                            "Total cost: " + repairOrder.getFinalCost() + ", \n" + 
+                            "Estimated completion date: " + "Not available";
         String result = instance.toString();
         assertEquals(expResult, result, "Two RepairOrderDTO instances with same states are not equal");
     }

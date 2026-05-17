@@ -20,6 +20,8 @@ public class RepairOrder {
     private List<RepairTask> repairTasks;
     private double totalCost;
     private String estimatedCompletionDate;
+    private List<RepairOrderObserver> repairOrderObservers = new ArrayList<>();
+    private DiscountStrategy discountStrategy;
 
     /**
      * Creates a new instance.
@@ -38,6 +40,12 @@ public class RepairOrder {
         this.repairTasks = new ArrayList<>();
         this.totalCost = 0;
         this.estimatedCompletionDate = null;
+        if (customer.getMember()) {
+            discountStrategy = new MemberDiscountStrategy();
+        }
+        else {
+            discountStrategy = new NoDiscountStrategy();
+        }
     }
 
     /**
@@ -49,6 +57,7 @@ public class RepairOrder {
     public void setDiagnosticResult(String diagnosticReportDescr) {
         this.diagnosticReport = new DiagnosticReport(diagnosticReportDescr);
         updateStateIfReadyForApproval();
+        notifyObservers();
     }
 
     /**
@@ -62,6 +71,7 @@ public class RepairOrder {
         repairTasks.add(new RepairTask(name, description, cost));
         totalCost += cost;
         updateStateIfReadyForApproval();
+        notifyObservers();
     }
 
     /**
@@ -71,6 +81,7 @@ public class RepairOrder {
      */
     public void setEstimatedCompletionDate(String date) {
         estimatedCompletionDate = date;
+        notifyObservers();
     }
 
     /**
@@ -82,6 +93,7 @@ public class RepairOrder {
     public void acceptRepairOrder(Printer printer) {
         state = RepairOrderState.ACCEPTED;
         printer.printRepairOrder(new RepairOrderDTO(this));
+        notifyObservers();
     }
 
     /**
@@ -89,6 +101,7 @@ public class RepairOrder {
      */
     public void rejectRepairOrder() {
         state = RepairOrderState.REJECTED;
+        notifyObservers();
     }
 
     /**
@@ -99,6 +112,33 @@ public class RepairOrder {
         if (diagnosticReport != null && !repairTasks.isEmpty()) {
             state = RepairOrderState.READY_FOR_APPROVAL;
         }
+    }
+
+    private void notifyObservers() {
+        for (RepairOrderObserver obs : repairOrderObservers) {
+            obs.updatedRepairOrder(new RepairOrderDTO(this));
+        }
+    }
+
+    /**
+     * The specified observer will be notified when this repair order
+     * is updated in any way. 
+     * 
+     * @param obs The observer to notify.
+     */
+    public void addRepairOrderObserver(RepairOrderObserver observer) {
+        repairOrderObservers.add(observer);
+    }
+
+    /**
+     * The specified observers will be notified when this repair order
+     * is updated in any way.
+     * 
+     * @param observers The observers to notify. 
+     */
+    public void addRepairOrderObservers(List<RepairOrderObserver> observers) {
+        repairOrderObservers.addAll(observers);
+        notifyObservers();
     }
 
     /** 
@@ -169,8 +209,8 @@ public class RepairOrder {
      * 
      * @return the value of <code>totalCost<code>
      */
-    public double getTotalCost() {
-        return totalCost;
+    public double getFinalCost() {
+        return discountStrategy.addDiscount(totalCost, customer);
     }
 
     /** 

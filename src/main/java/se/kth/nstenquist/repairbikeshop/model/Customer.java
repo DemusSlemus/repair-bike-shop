@@ -8,6 +8,8 @@ public class Customer {
     private String name;
     private String email;
     private Bike bike;
+    private boolean member;
+    private int completedRepairOrders;
 
     /**
      * Creates a new instance.
@@ -17,11 +19,14 @@ public class Customer {
      * @param email       The customers email.
      * @param bike        The customers bike. 
      */
-    public Customer(String phoneNumber, String name, String email, Bike bike) {
+    public Customer(String phoneNumber, String name, String email, Bike bike,
+                    boolean member, int completedRepairOrders) {
         this.phoneNumber = phoneNumber;
         this.name = name;
         this.email = email;
         this.bike = bike;
+        this.member = member;
+        this.completedRepairOrders = completedRepairOrders;
     }
 
     /** 
@@ -58,5 +63,23 @@ public class Customer {
      */
     public Bike getBike() {
         return bike;
+    }
+
+    /**
+     * Get the value of <code>member<code>
+     * 
+     * @return the value of <code>member<code>
+     */
+    public boolean getMember() {
+        return member;
+    }
+
+    /**
+     * Get the value of <code>completedRepairOrders<code>
+     * 
+     * @return the value of <code>completedRepairOrders<code>
+     */
+    public int getCompletedRepairOrders() {
+        return completedRepairOrders;
     }
 }

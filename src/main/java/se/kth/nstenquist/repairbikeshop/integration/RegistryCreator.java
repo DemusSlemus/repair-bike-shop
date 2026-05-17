@@ -5,8 +5,8 @@ package se.kth.nstenquist.repairbikeshop.integration;
  * and <code>RepairOrderRegistry<code>
  */
 public class RegistryCreator {
-    private CustomerRegistry customerRegistry = new CustomerRegistry();
-    private RepairOrderRegistry repairOrderRegistry = new RepairOrderRegistry();
+    private CustomerRegistry customerRegistry = CustomerRegistry.getInstance();
+    private RepairOrderRegistry repairOrderRegistry = RepairOrderRegistry.getInstance();
 
     /** 
      * Get the value of <code>customerRegistry<code>

@@ -1,14 +1,18 @@
 package se.kth.nstenquist.repairbikeshop.controller;
 
 import java.util.List;
+import java.util.ArrayList;
 import se.kth.nstenquist.repairbikeshop.integration.RegistryCreator;
 import se.kth.nstenquist.repairbikeshop.integration.Printer;
 import se.kth.nstenquist.repairbikeshop.integration.CustomerRegistry;
+import se.kth.nstenquist.repairbikeshop.integration.DatabaseFailureException;
 import se.kth.nstenquist.repairbikeshop.integration.RepairOrderRegistry;
 import se.kth.nstenquist.repairbikeshop.integration.CustomerDTO;
+import se.kth.nstenquist.repairbikeshop.integration.CustomerNotFoundException;
 import se.kth.nstenquist.repairbikeshop.integration.RepairOrderDTO;
 import se.kth.nstenquist.repairbikeshop.model.Customer;
 import se.kth.nstenquist.repairbikeshop.model.RepairOrder;
+import se.kth.nstenquist.repairbikeshop.model.RepairOrderObserver;
 
 /**
  * This is the applications only controller class. All calls to the model
@@ -18,6 +22,7 @@ public class Controller {
     private CustomerRegistry customerRegistry;
     private RepairOrderRegistry repairOrderRegistry;
     private Printer printer;
+    private List<RepairOrderObserver> repairOrderObservers = new ArrayList<>();
 
     /**
      * Creates a new instance.
@@ -38,7 +43,9 @@ public class Controller {
      * @return            Either a <code>CustomerDTO> containing the 
      *                    found customers details, or null.
      */
-    public CustomerDTO findCustomerByPhone(String phoneNumber) {
+    public CustomerDTO findCustomerByPhone(String phoneNumber) 
+        throws CustomerNotFoundException, DatabaseFailureException {
+            
         return customerRegistry.findCustomerByPhoneDTO(phoneNumber);
     }
 
@@ -52,6 +59,7 @@ public class Controller {
     public void createRepairOrder(String problemDescr, String phoneNumber) {
         Customer customer = customerRegistry.findCustomerByPhone(phoneNumber);
         RepairOrder repairOrder = new RepairOrder(problemDescr, customer);
+        repairOrder.addRepairOrderObservers(repairOrderObservers);
         repairOrderRegistry.storeRepairOrder(repairOrder);
     }
 
@@ -131,5 +139,15 @@ public class Controller {
     public void rejectRepairOrder(int repairOrderId) {
         RepairOrder repairOrder = repairOrderRegistry.findRepairOrderById(repairOrderId);
         repairOrder.rejectRepairOrder();
+    }
+
+    /**
+     * The specified observer will be notified when a repair order is
+     * updated in any way. 
+     * 
+     * @param obs The observer to notify. 
+     */
+    public void addRepairOrderObserver(RepairOrderObserver obs) {
+        repairOrderObservers.add(obs);
     }
 }

@@ -14,7 +14,8 @@ public class RepairOrderTest {
     @BeforeEach
     void setUp() {
         Bike bike = new Bike("Merida", "Big-Nine 400", "123");
-        Customer customer = new Customer("123-456", "Sven", "sven@gmail.com", bike);
+        Customer customer = new Customer("123-456", "Sven", "sven@gmail.com", bike,
+                                        false, 0);
         instance = new RepairOrder("Bike broken", customer);
     }
 
@@ -26,7 +27,8 @@ public class RepairOrderTest {
     @Test
     public void testRepairOrderUniqueID() {
         Bike bike = new Bike("Merida", "Big-Nine 7000", "789");
-        Customer customer = new Customer("111-222", "Jan", "jan@gmail.com", bike);
+        Customer customer = new Customer("111-222", "Jan", "jan@gmail.com", bike,
+                                        false, 0);
         RepairOrder anotherInstance = new RepairOrder("Bike also broken", customer);
         int firstId = instance.getRepairOrderId();
         int secondId = anotherInstance.getRepairOrderId();
@@ -92,7 +94,7 @@ public class RepairOrderTest {
     public void testAddRepairTaskCostUpdatedCorrectly() {
         double expResult = 100;
         instance.addRepairTask("Needs tires", "No tires is bad", expResult);
-        double result = instance.getTotalCost();
+        double result = instance.getFinalCost();
         assertEquals(expResult, result, "The cost was not updated correctly");
     }
 

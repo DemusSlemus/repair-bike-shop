@@ -1,0 +1,8 @@
+An exception was thrown at 17 maj 2026 16:36:46: Could not connect to customer database.
+se.kth.nstenquist.repairbikeshop.integration.DatabaseFailureException: Could not connect to customer database.
+	at se.kth.nstenquist.repairbikeshop.integration.CustomerRegistry.findCustomerByPhoneDTO(CustomerRegistry.java:44)
+	at se.kth.nstenquist.repairbikeshop.controller.Controller.findCustomerByPhone(Controller.java:49)
+	at se.kth.nstenquist.repairbikeshop.view.View.sampleExecution(View.java:38)
+	at se.kth.nstenquist.repairbikeshop.startup.Main.main(Main.java:24)
+
+

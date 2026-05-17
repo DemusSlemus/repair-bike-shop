@@ -51,7 +51,7 @@ public class RepairOrderDTO {
             this.repairTasks.add(new RepairTaskDTO(task));
         }
 
-        this.totalCost = repairOrder.getTotalCost();
+        this.totalCost = repairOrder.getFinalCost();
         this.estimatedCompletionDate = repairOrder.getEstimatedCompletionDate();
     }
 
@@ -90,8 +90,7 @@ public class RepairOrderDTO {
         builder.append("Estimated completion date: ")
                .append(estimatedCompletionDate != null
                ? estimatedCompletionDate
-               : "Not available")
-               .append("\n");
+               : "Not available");
         return builder.toString();
     }
 

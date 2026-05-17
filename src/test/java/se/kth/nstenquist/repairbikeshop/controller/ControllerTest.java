@@ -7,7 +7,10 @@ import org.junit.jupiter.api.BeforeEach;
 import java.util.List;
 
 import se.kth.nstenquist.repairbikeshop.integration.CustomerDTO;
+import se.kth.nstenquist.repairbikeshop.integration.CustomerNotFoundException;
+import se.kth.nstenquist.repairbikeshop.integration.DatabaseFailureException;
 import se.kth.nstenquist.repairbikeshop.integration.RepairOrderDTO;
+import se.kth.nstenquist.repairbikeshop.integration.RepairOrderRegistry;
 import se.kth.nstenquist.repairbikeshop.integration.Printer;
 import se.kth.nstenquist.repairbikeshop.integration.RegistryCreator;
 import se.kth.nstenquist.repairbikeshop.model.RepairOrderState;
@@ -20,6 +23,7 @@ public class ControllerTest {
         Printer printer = new Printer();
         RegistryCreator regCreator = new RegistryCreator();
         instance = new Controller(regCreator, printer);
+        RepairOrderRegistry.getInstance().clearRegistry();
     }
 
     @AfterEach
@@ -28,7 +32,7 @@ public class ControllerTest {
     }
 
     @Test
-    public void testFindCustomerByPhoneFound() {
+    public void testFindCustomerByPhoneFound() throws CustomerNotFoundException, DatabaseFailureException {
         CustomerDTO result = instance.findCustomerByPhone("123-456 78 90");
         assertNotNull(result, "Existing customer not found");
         assertEquals("Sven Nilsson", result.getName(), 
@@ -37,8 +41,16 @@ public class ControllerTest {
 
     @Test 
     public void testFindCustomerByPhoneNotFound() {
-        CustomerDTO result = instance.findCustomerByPhone("non-existing number");
-        assertNull(result, "A non-existing customer should return null");
+        assertThrows(CustomerNotFoundException.class, 
+                    () -> instance.findCustomerByPhone("non-existing number"),
+                    "Searching for non-existing number should throw exception");
+    }
+
+    @Test
+    public void testDataBaseFailureExceptionThrown() {
+        assertThrows(DatabaseFailureException.class,
+                    () -> instance.findCustomerByPhone("db-failure"),
+                    "Key-identifier <db-failure> should throw exception");
     }
 
     @Test

@@ -6,10 +6,27 @@ import se.kth.nstenquist.repairbikeshop.model.RepairOrder;
 import se.kth.nstenquist.repairbikeshop.model.Customer;
 
 /**
- * Contains all calls to the data store with repair orders
+ * Contains all calls to the data store with repair orders. 
+ * This class is a singleton.
  */
 public class RepairOrderRegistry {
+    private static final RepairOrderRegistry INSTANCE = 
+        new RepairOrderRegistry(); 
     private List<RepairOrder> repairOrders = new ArrayList<>();
+
+    private RepairOrderRegistry() {
+    }
+
+    /**
+     * @return the singleton instance of the repair order registry.
+     */
+    public static RepairOrderRegistry getInstance() {
+        return INSTANCE;
+    }
+
+    public void clearRegistry() {
+        repairOrders.clear();
+    }
 
     /**
      * Stores a particular repair order in the list of repair orders. 

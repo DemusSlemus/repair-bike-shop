@@ -13,7 +13,8 @@ public class CustomerRegistryTest {
 
     @BeforeEach
     void setUp() {
-        instance = new CustomerRegistry();
+        instance = CustomerRegistry.getInstance();
+        instance.clearRegistry();
     }
 
     @AfterEach
@@ -22,10 +23,11 @@ public class CustomerRegistryTest {
     }
 
     @Test
-    public void testFindCustomerByPhoneDTOFound() {
+    public void testFindCustomerByPhoneDTOFound() throws CustomerNotFoundException, DatabaseFailureException {
         Bike searchedCustomerBike = new Bike("Merida", "Big-Nine 400", "12345");
         Customer searchedCustomer = new Customer("123-456 78 90", "Sven Nilsson",
-                                                 "snils@gmail.com", searchedCustomerBike);
+                                                 "snils@gmail.com", searchedCustomerBike,
+                                                  false, 0);
         CustomerDTO searchedCustomerDTO = new CustomerDTO(searchedCustomer);
         CustomerDTO expResult = searchedCustomerDTO;
         CustomerDTO result = instance.findCustomerByPhoneDTO("123-456 78 90");
@@ -34,8 +36,23 @@ public class CustomerRegistryTest {
 
     @Test
     public void testFindCustomerByPhoneDTONotFound() {
-        CustomerDTO result = instance.findCustomerByPhoneDTO("non-existing number");
-        assertNull(result, "A non-existing customer should return null");
+        assertThrows(CustomerNotFoundException.class, 
+                    () -> instance.findCustomerByPhoneDTO("non-existing number"), 
+                    "Searching for a non-existing number should throw exception");
+    }
+
+    @Test
+    public void testDataBaseFailureExceptionThrown() {
+        assertThrows(DatabaseFailureException.class,
+                    () -> instance.findCustomerByPhoneDTO("db-failure"),
+                    "Key-identifier <db-failure> should throw exception");
+    }
+
+    @Test
+    public void testExceptionContainsPhoneNumber() {
+        CustomerNotFoundException exc = assertThrows(CustomerNotFoundException.class,
+                                        () -> instance.findCustomerByPhoneDTO("non-existing number"));
+        assertTrue(exc.getMessage().contains("non-existing number"), "Thrown exception contains the wrong number");
     }
 
     @Test

@@ -15,7 +15,8 @@ public class RepairOrderRegistryTest {
 
     @BeforeEach
     void setUp() {
-        instance = new RepairOrderRegistry();
+        instance = RepairOrderRegistry.getInstance();
+        instance.clearRegistry();
     }
 
     @AfterEach
@@ -25,7 +26,8 @@ public class RepairOrderRegistryTest {
 
     private RepairOrder createRepairOrder() {
         Bike bike = new Bike("Merida", "Big-Nine 400", "12345");
-        Customer customer = new Customer("123-456", "Sven", "s@gmail.com", bike);
+        Customer customer = new Customer("123-456", "Sven", "s@gmail.com", bike,
+                                        false, 0);
         RepairOrder order = new RepairOrder("Bike broken", customer);
         instance.storeRepairOrder(order);
         return order;
@@ -91,7 +93,8 @@ public class RepairOrderRegistryTest {
     @Test
     public void testFindRepairOrderByPhoneCorrectOrderReturned() {
         RepairOrder order = createRepairOrder();
-        Customer customer = new Customer("999-999", "Jan", "j@gmail.com", order.getCustomer().getBike());
+        Customer customer = new Customer("999-999", "Jan", "j@gmail.com", order.getCustomer().getBike(),
+                                        false, 0);
         RepairOrder anotherOrder = new RepairOrder("Bike broken", customer);
         instance.storeRepairOrder(anotherOrder);
         RepairOrderDTO result = instance.findRepairOrderByPhone("123-456");

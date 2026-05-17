@@ -1,0 +1,148 @@
+17 maj 2026 16:38:42
+### A repair order has been updated ###
+=======================================
+ID: 1, 
+Creation date: 2026-05-17T16:38:42.084483700, 
+State: NEWLY_CREATED, 
+Customer name: Sven Nilsson, 
+Customer phone: 123-456 78 90, 
+Customer email: snils@gmail.com, 
+Bike brand: Merida, 
+Bike model: Big-Nine 400, 
+Bike serial no: 12345, 
+Customer description: This bike is broken, 
+Diagnostic report: Not available, 
+Diagnostic date: Not available, 
+Total cost: 0.0, 
+Estimated completion date: Not available
+=======================================
+
+
+17 maj 2026 16:38:42
+### A repair order has been updated ###
+=======================================
+ID: 1, 
+Creation date: 2026-05-17T16:38:42.084483700, 
+State: NEWLY_CREATED, 
+Customer name: Sven Nilsson, 
+Customer phone: 123-456 78 90, 
+Customer email: snils@gmail.com, 
+Bike brand: Merida, 
+Bike model: Big-Nine 400, 
+Bike serial no: 12345, 
+Customer description: This bike is broken, 
+Diagnostic report: This bike is indeed broken, 
+Diagnostic date: 2026-05-17T16:38:42.131004400, 
+Total cost: 0.0, 
+Estimated completion date: Not available
+=======================================
+
+
+17 maj 2026 16:38:42
+### A repair order has been updated ###
+=======================================
+ID: 1, 
+Creation date: 2026-05-17T16:38:42.084483700, 
+State: READY_FOR_APPROVAL, 
+Customer name: Sven Nilsson, 
+Customer phone: 123-456 78 90, 
+Customer email: snils@gmail.com, 
+Bike brand: Merida, 
+Bike model: Big-Nine 400, 
+Bike serial no: 12345, 
+Customer description: This bike is broken, 
+Diagnostic report: This bike is indeed broken, 
+Diagnostic date: 2026-05-17T16:38:42.131004400, 
+Repair Task 1:
+  Name: Chain replacement, 
+  Description: Replacement with new chain and adjustment of drivetrain, 
+  Cost: 1000.0, 
+Total cost: 1000.0, 
+Estimated completion date: Not available
+=======================================
+
+
+17 maj 2026 16:38:42
+### A repair order has been updated ###
+=======================================
+ID: 1, 
+Creation date: 2026-05-17T16:38:42.084483700, 
+State: READY_FOR_APPROVAL, 
+Customer name: Sven Nilsson, 
+Customer phone: 123-456 78 90, 
+Customer email: snils@gmail.com, 
+Bike brand: Merida, 
+Bike model: Big-Nine 400, 
+Bike serial no: 12345, 
+Customer description: This bike is broken, 
+Diagnostic report: This bike is indeed broken, 
+Diagnostic date: 2026-05-17T16:38:42.131004400, 
+Repair Task 1:
+  Name: Chain replacement, 
+  Description: Replacement with new chain and adjustment of drivetrain, 
+  Cost: 1000.0, 
+Repair Task 2:
+  Name: Battery service, 
+  Description: Replacement of fuses, contact cleaning, and BMS repair, 
+  Cost: 2000.0, 
+Total cost: 3000.0, 
+Estimated completion date: Not available
+=======================================
+
+
+17 maj 2026 16:38:42
+### A repair order has been updated ###
+=======================================
+ID: 1, 
+Creation date: 2026-05-17T16:38:42.084483700, 
+State: READY_FOR_APPROVAL, 
+Customer name: Sven Nilsson, 
+Customer phone: 123-456 78 90, 
+Customer email: snils@gmail.com, 
+Bike brand: Merida, 
+Bike model: Big-Nine 400, 
+Bike serial no: 12345, 
+Customer description: This bike is broken, 
+Diagnostic report: This bike is indeed broken, 
+Diagnostic date: 2026-05-17T16:38:42.131004400, 
+Repair Task 1:
+  Name: Chain replacement, 
+  Description: Replacement with new chain and adjustment of drivetrain, 
+  Cost: 1000.0, 
+Repair Task 2:
+  Name: Battery service, 
+  Description: Replacement of fuses, contact cleaning, and BMS repair, 
+  Cost: 2000.0, 
+Total cost: 3000.0, 
+Estimated completion date: 2026-05-15
+=======================================
+
+
+17 maj 2026 16:38:42
+### A repair order has been updated ###
+=======================================
+ID: 1, 
+Creation date: 2026-05-17T16:38:42.084483700, 
+State: ACCEPTED, 
+Customer name: Sven Nilsson, 
+Customer phone: 123-456 78 90, 
+Customer email: snils@gmail.com, 
+Bike brand: Merida, 
+Bike model: Big-Nine 400, 
+Bike serial no: 12345, 
+Customer description: This bike is broken, 
+Diagnostic report: This bike is indeed broken, 
+Diagnostic date: 2026-05-17T16:38:42.131004400, 
+Repair Task 1:
+  Name: Chain replacement, 
+  Description: Replacement with new chain and adjustment of drivetrain, 
+  Cost: 1000.0, 
+Repair Task 2:
+  Name: Battery service, 
+  Description: Replacement of fuses, contact cleaning, and BMS repair, 
+  Cost: 2000.0, 
+Total cost: 3000.0, 
+Estimated completion date: 2026-05-15
+=======================================
+
+

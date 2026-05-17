@@ -12,13 +12,14 @@ public class Printer {
      * @param repairOrder The repair order to be printed.
      */
     public void printRepairOrder(RepairOrderDTO repairOrder) {
-        System.out.println("Repair order specifications:\n");
+        System.out.println("### Repair order specifications printout ###");
         printLine();
         System.out.println(repairOrder);
         printLine();
+        System.out.println("");
     }
 
     private void printLine() {
-        System.out.println("------------------------------\n");
+        System.out.println("============================================");
     }
 }
